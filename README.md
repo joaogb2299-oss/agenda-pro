@@ -6,7 +6,7 @@ Aplicação web para organizar contatos pessoais e profissionais em uma agenda s
 
 ## Integrantes
 
-- João Gabriel Soares Gomes da Silva/n:21
+- João Gabriel Soares Gomes da Silva — Nº 21
 - Geirryson Costa Vieira
 
 ## Recursos

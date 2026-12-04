@@ -4,6 +4,11 @@ Aplicação web para organizar contatos pessoais e profissionais em uma agenda s
 
 > **Escopo:** o AgendaPro gerencia contatos; não é um calendário de compromissos ou agendamentos.
 
+## Integrantes
+
+- João Gabriel Soares Gomes da Silva/n:21
+- Geirryson Costa Vieira
+
 ## Recursos
 
 - Cadastro e acesso de usuários.
@@ -48,7 +53,7 @@ git clone https://github.com/joaogb2299-oss/agenda-pro.git
 cd agenda-pro
 ```
 
-### 3. Instale as dependências
+### 3. Instale as dependências do PHP
 
 ```bash
 composer install
@@ -89,7 +94,7 @@ DB_USERNAME=SEU_USUARIO
 DB_PASSWORD=SUA_SENHA
 ```
 
-Substitua `SEU_USUARIO` e `SUA_SENHA` pelas credenciais do seu MySQL.
+Substitua `SEU_USUARIO` e `SUA_SENHA` pelas credenciais do MySQL configuradas no computador.
 
 Salve o arquivo e limpe o cache de configuração:
 
@@ -97,7 +102,7 @@ Salve o arquivo e limpe o cache de configuração:
 php artisan config:clear
 ```
 
-**Importante:** o arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub.
+**Importante:** o arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub. O arquivo `.env.example` deve conter apenas valores de exemplo, sem senhas reais.
 
 ### 6. Execute as migrations
 
@@ -137,7 +142,7 @@ O seeder cria ou atualiza esta conta:
 |---|---|
 | `admin@admin.com` | `admin123` |
 
-**Importante:** essas credenciais são somente para desenvolvimento local. Troque a senha antes de disponibilizar a aplicação. Executar o seeder novamente redefine a senha para o valor configurado em `database/seeders/AdminSeeder.php`.
+**Importante:** essas credenciais são somente para desenvolvimento local. Altere a senha antes de disponibilizar a aplicação. Executar o seeder novamente redefine a senha para o valor configurado em `database/seeders/AdminSeeder.php`.
 
 ### 10. Inicie a aplicação
 
@@ -159,7 +164,7 @@ http://127.0.0.1:8000
 4. Contas recém-cadastradas ficam inativas até serem ativadas por um administrador.
 5. Depois da ativação, entre com a conta do usuário e adicione contatos à agenda.
 
-Para cada contato, o nome, o telefone e a categoria são obrigatórios. E-mail, observações e foto são opcionais. Fotos podem ter até 2 MB.
+Para cada contato, o nome, o telefone e a categoria são obrigatórios. E-mail, observações e foto são opcionais. As fotos podem ter até 2 MB.
 
 ## Comandos úteis
 
@@ -169,7 +174,7 @@ Executar os testes automatizados:
 php artisan test
 ```
 
-Compilar os arquivos de frontend:
+Compilar os arquivos do frontend:
 
 ```bash
 npm run build

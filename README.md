@@ -1,6 +1,6 @@
 # AgendaPro
 
-Aplicação web para organizar contatos pessoais e profissionais em uma agenda simples e visual. Cada contato pode ter telefone, e-mail, categoria, observações e foto.
+Aplicação web para organizar contatos pessoais e profissionais em uma agenda simples, moderna e visual. Cada contato pode ter telefone, e-mail, categoria, observações e foto.
 
 > **Escopo:** o AgendaPro gerencia contatos; não é um calendário de compromissos ou agendamentos.
 
@@ -17,72 +17,115 @@ Aplicação web para organizar contatos pessoais e profissionais em uma agenda s
 
 ## Tecnologias
 
-- PHP 8.3 ou superior
-- Laravel 13
-- SQLite como banco de dados padrão
-- Composer
-- Node.js e npm
-- Blade, Vite e Tailwind CSS
+- PHP 8.3 ou superior.
+- Laravel 13.
+- MySQL 8 ou superior.
+- Composer.
+- Node.js e npm.
+- Blade, Vite e Tailwind CSS.
 
 ## Requisitos
 
 Antes de começar, instale:
 
-- [PHP](https://www.php.net/) 8.3 ou superior, com as extensões exigidas pelo Laravel e pelo driver SQLite (`pdo_sqlite` e `sqlite3`).
-- [Composer](https://getcomposer.org/)
-- [Node.js](https://nodejs.org/) e npm
-- Git
+- [PHP](https://www.php.net/) 8.3 ou superior, com as extensões exigidas pelo Laravel e pelo driver MySQL (`pdo_mysql`).
+- [Composer](https://getcomposer.org/).
+- [Node.js](https://nodejs.org/) e npm.
+- MySQL 8 ou superior.
+- Git.
 
 ## Instalação passo a passo
 
-### 1. Acesse a pasta do projeto
+### 1. Clone o repositório
 
 ```bash
-cd agenda_pro
+git clone https://github.com/joaogb2299-oss/agenda-pro.git
 ```
 
-### 2. Prepare o ambiente e o banco SQLite
+### 2. Acesse a pasta do projeto
 
-Copie o arquivo de configuração de exemplo:
+```bash
+cd agenda-pro
+```
+
+### 3. Instale as dependências
+
+```bash
+composer install
+```
+
+### 4. Configure o ambiente
+
+Copie o arquivo de exemplo:
 
 ```bash
 cp .env.example .env
 ```
 
-Crie o arquivo do banco de dados SQLite:
+Gere a chave da aplicação:
 
 ```bash
-touch database/database.sqlite
+php artisan key:generate
 ```
 
-No Windows PowerShell:
+### 5. Configure o banco de dados MySQL
 
-```powershell
-Copy-Item .env.example .env
-New-Item -ItemType File -Path database/database.sqlite -Force
+Crie um banco de dados chamado `agenda-pro` no MySQL ou pelo phpMyAdmin.
+
+Depois, abra o arquivo `.env`:
+
+```bash
+nano .env
 ```
 
-Confira no `.env` se o banco está configurado para SQLite:
+Configure as seguintes variáveis:
 
 ```dotenv
-DB_CONNECTION=sqlite
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=agenda-pro
+DB_USERNAME=SEU_USUARIO
+DB_PASSWORD=SUA_SENHA
 ```
 
-### 3. Instale as dependências e configure a aplicação
+Substitua `SEU_USUARIO` e `SUA_SENHA` pelas credenciais do seu MySQL.
+
+Salve o arquivo e limpe o cache de configuração:
 
 ```bash
-composer run setup
+php artisan config:clear
 ```
 
-O comando instala as dependências PHP e JavaScript, gera a chave da aplicação, executa as migrations e compila os arquivos de frontend.
+**Importante:** o arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub.
 
-### 4. Crie o link para as fotos
+### 6. Execute as migrations
+
+```bash
+php artisan migrate
+```
+
+Esse comando cria as tabelas necessárias para o funcionamento da aplicação no banco MySQL.
+
+### 7. Instale as dependências do frontend
+
+```bash
+npm install
+```
+
+Compile os arquivos:
+
+```bash
+npm run build
+```
+
+### 8. Crie o link para as fotos
 
 ```bash
 php artisan storage:link
 ```
 
-### 5. Crie o usuário administrador de demonstração
+### 9. Crie o usuário administrador de demonstração
 
 ```bash
 php artisan db:seed
@@ -96,13 +139,17 @@ O seeder cria ou atualiza esta conta:
 
 **Importante:** essas credenciais são somente para desenvolvimento local. Troque a senha antes de disponibilizar a aplicação. Executar o seeder novamente redefine a senha para o valor configurado em `database/seeders/AdminSeeder.php`.
 
-### 6. Inicie a aplicação
+### 10. Inicie a aplicação
 
 ```bash
-composer run dev
+php artisan serve
 ```
 
-Acesse o endereço local exibido no terminal.
+Acesse no navegador:
+
+```text
+http://127.0.0.1:8000
+```
 
 ## Primeiro acesso
 
@@ -128,7 +175,7 @@ Compilar os arquivos de frontend:
 npm run build
 ```
 
-Executar as migrations pendentes:
+Executar migrations pendentes:
 
 ```bash
 php artisan migrate
@@ -138,6 +185,12 @@ Limpar o cache de configuração:
 
 ```bash
 php artisan config:clear
+```
+
+Limpar os caches da aplicação:
+
+```bash
+php artisan optimize:clear
 ```
 
 ## Estrutura do projeto
@@ -163,7 +216,9 @@ tests/
 
 ## Configuração adicional
 
-As opções de ambiente ficam no arquivo `.env`, que não deve ser enviado ao Git. O projeto usa SQLite por padrão. Para configurar outro banco de dados ou um serviço de e-mail, ajuste as variáveis correspondentes no `.env` e consulte a documentação do Laravel.
+As configurações de ambiente ficam no arquivo `.env`, que não deve ser enviado ao GitHub.
+
+O AgendaPro utiliza MySQL como banco de dados. Para utilizar outro banco ou configurar um serviço de e-mail, ajuste as variáveis correspondentes no `.env` e consulte a documentação oficial do Laravel.
 
 ## Contribuições
 

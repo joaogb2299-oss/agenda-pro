@@ -27,8 +27,6 @@ O AgendaPro tem como objetivo facilitar o cadastro, a organização e o gerencia
 
 ## 3. Tecnologias Utilizadas
 
-As seguintes tecnologias foram utilizadas no desenvolvimento do AgendaPro:
-
 - **PHP 8.3 ou superior:** linguagem de programação.
 - **Laravel 13:** framework para desenvolvimento da aplicação.
 - **MySQL 8 ou superior:** sistema de gerenciamento de banco de dados.
@@ -40,7 +38,7 @@ As seguintes tecnologias foram utilizadas no desenvolvimento do AgendaPro:
 
 ## 4. Pré-requisitos
 
-Antes de instalar e executar o projeto, é necessário ter os seguintes programas instalados:
+Antes de instalar e executar o projeto, é necessário ter:
 
 - [PHP](https://www.php.net/) 8.3 ou superior, com as extensões necessárias para o Laravel e o driver MySQL (`pdo_mysql`).
 - [Composer](https://getcomposer.org/).
@@ -99,7 +97,7 @@ Em seguida, abra o arquivo `.env`:
 nano .env
 ```
 
-Localize as configurações do banco de dados e ajuste conforme as credenciais do seu ambiente:
+Configure as variáveis de conexão:
 
 ```dotenv
 DB_CONNECTION=mysql
@@ -112,13 +110,13 @@ DB_PASSWORD=SUA_SENHA
 
 Substitua `SEU_USUARIO` e `SUA_SENHA` pelas credenciais utilizadas no seu MySQL.
 
-Depois, execute:
+Depois, limpe o cache de configuração:
 
 ```bash
 php artisan config:clear
 ```
 
-> **Importante:** o arquivo `.env` contém configurações privadas e não deve ser enviado ao GitHub. Utilize o `.env.example` como modelo.
+> **Importante:** o arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub. Utilize o `.env.example` como modelo, mantendo apenas valores de exemplo.
 
 ### 5.6. Criar as tabelas do banco de dados
 
@@ -144,7 +142,7 @@ npm run build
 
 ### 5.8. Configurar o armazenamento de fotos
 
-Execute o comando:
+Execute:
 
 ```bash
 php artisan storage:link
@@ -154,7 +152,7 @@ Esse comando cria o link simbólico necessário para disponibilizar os arquivos 
 
 ### 5.9. Criar o usuário administrador
 
-Execute o seeder:
+Execute:
 
 ```bash
 php artisan db:seed
@@ -164,8 +162,8 @@ O sistema disponibiliza uma conta de administrador para demonstração:
 
 | Campo | Credencial |
 |---|---|
-| E-mail | admin@admin.com |
-| Senha | admin123 |
+| E-mail | `admin@admin.com` |
+| Senha | `admin123` |
 
 > **Atenção:** essas credenciais são destinadas exclusivamente ao ambiente de desenvolvimento e demonstração. Altere a senha antes de disponibilizar a aplicação em produção. A execução do seeder novamente redefine a senha conforme a configuração existente em `database/seeders/AdminSeeder.php`.
 
@@ -192,7 +190,7 @@ Após iniciar a aplicação:
 5. Ative a conta cadastrada utilizando o administrador.
 6. Entre com a conta do usuário e comece a cadastrar contatos.
 
-**Observações sobre os contatos:**
+### Observações sobre os contatos
 
 - Nome, telefone e categoria são obrigatórios.
 - E-mail, observações e foto são opcionais.
@@ -200,31 +198,31 @@ Após iniciar a aplicação:
 
 ## 7. Comandos Úteis
 
-Executar os testes automatizados:
+**Executar os testes automatizados:**
 
 ```bash
 php artisan test
 ```
 
-Executar migrations pendentes:
+**Executar migrations pendentes:**
 
 ```bash
 php artisan migrate
 ```
 
-Compilar os arquivos do frontend:
+**Compilar os arquivos do frontend:**
 
 ```bash
 npm run build
 ```
 
-Limpar o cache de configuração:
+**Limpar o cache de configuração:**
 
 ```bash
 php artisan config:clear
 ```
 
-Limpar os caches da aplicação:
+**Limpar os caches da aplicação:**
 
 ```bash
 php artisan optimize:clear
@@ -262,7 +260,7 @@ agenda-pro/
 
 ## 9. Configurações Adicionais
 
-As configurações de ambiente da aplicação são armazenadas no arquivo `.env`.
+As configurações de ambiente da aplicação são armazenadas no arquivo `.env`, que não deve ser enviado ao GitHub.
 
 O AgendaPro utiliza MySQL como banco de dados principal. Caso seja necessário alterar as configurações do banco de dados ou do serviço de e-mail, modifique as respectivas variáveis no arquivo `.env`.
 
